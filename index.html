@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nguyễn Ngọc Quang — Tốt Nghiệp 2026</title>
+  <meta name="description"
+    content="Hành trình tốt nghiệp cá nhân — ký ức, thành tựu và khởi đầu của một chương mới." />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Nguyễn Ngọc Quang — Tốt Nghiệp 2026" />
+  <meta property="og:description"
+    content="Hành trình tốt nghiệp cá nhân — ký ức, thành tựu và khởi đầu của một chương mới." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/images/graduation.jpg" />
+
+  <!-- Favicon placeholder -->
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Inter:wght@300;400;500;600&family=Manrope:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet" />
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+
+  <!-- ================================
+       LOADING SCREEN
+  ================================ -->
+  <div class="loading-screen" id="loadingScreen" aria-hidden="true">
+    <div class="loading-content">
+      <span class="loading-year">2026</span>
+      <div class="loading-line"></div>
+    </div>
+  </div>
+
+  <!-- ================================
+       CUSTOM CURSOR (Desktop only)
+  ================================ -->
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true">
+    <span class="cursor-text" id="cursorText"></span>
+  </div>
+
+  <!-- ================================
+       SCROLL PROGRESS BAR
+  ================================ -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- ================================
+       NAVIGATION
+  ================================ -->
+  <nav class="navbar" id="navbar" role="navigation" aria-label="Điều hướng chính">
+    <div class="nav-container">
+      <a href="#hero" class="nav-logo" aria-label="Về đầu trang">NGUYỄN NGỌC QUANG</a>
+
+      <ul class="nav-links" id="navLinks" role="list">
+        <li><a href="#hero" class="nav-link active" data-section="hero">Trang Chủ</a></li>
+        <li><a href="#journey" class="nav-link" data-section="journey">Hành Trình</a></li>
+        <li><a href="#memories" class="nav-link" data-section="memories">Ký Ức</a></li>
+        <li><a href="#wishes" class="nav-link" data-section="wishes">Lời Chúc</a></li>
+        <li><a href="#future" class="nav-link" data-section="future">Tương Lai</a></li>
+        <li><a href="#contact" class="nav-link" data-section="contact">Liên Hệ</a></li>
+      </ul>
+
+      <button class="hamburger" id="hamburger" aria-label="Mở/đóng menu" aria-expanded="false"
+        aria-controls="navLinks">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu Overlay -->
+  <div class="mobile-menu-overlay" id="mobileMenuOverlay" aria-hidden="true">
+    <div class="mobile-menu-content">
+      <ul class="mobile-nav-links" role="list">
+        <li><a href="#hero" class="mobile-nav-link" data-delay="0">Trang Chủ</a></li>
+        <li><a href="#journey" class="mobile-nav-link" data-delay="1">Hành Trình</a></li>
+        <li><a href="#memories" class="mobile-nav-link" data-delay="2">Ký Ức</a></li>
+        <li><a href="#wishes" class="mobile-nav-link" data-delay="3">Lời Chúc</a></li>
+        <li><a href="#future" class="mobile-nav-link" data-delay="4">Tương Lai</a></li>
+        <li><a href="#contact" class="mobile-nav-link" data-delay="5">Liên Hệ</a></li>
+      </ul>
+      <p class="mobile-menu-year">KHOÁ 2026</p>
+    </div>
+  </div>
+
+  <!-- ================================
+       MAIN CONTENT
+  ================================ -->
+  <main>
+
+    <!-- ================================
+         SECTION 1: HERO
+    ================================ -->
+    <section id="hero" class="hero-section" aria-label="Giới thiệu">
+      <!-- Decorative grain overlay -->
+      <div class="grain-overlay" aria-hidden="true"></div>
+
+      <!-- Decorative elements -->
+      <div class="hero-deco hero-deco--line-v" aria-hidden="true"></div>
+      <div class="hero-deco hero-deco--line-h" aria-hidden="true"></div>
+      <div class="hero-deco hero-deco--circle" aria-hidden="true"></div>
+      <div class="hero-deco hero-deco--number" aria-hidden="true">01</div>
+
+      <div class="hero-container">
+        <!-- LEFT: Text Content -->
+        <div class="hero-text">
+          <p class="hero-label reveal-up">MỘT CHƯƠNG MỚI BẮT ĐẦU</p>
+
+          <h1 class="hero-heading reveal-up" style="--delay: 0.1s">
+            <span class="hero-heading--main">KẾT THÚC MỘT HÀNH TRÌNH</span>
+            <span class="hero-heading--sub">KHỞI ĐẦU MỘT CHƯƠNG MỚI</span>
+          </h1>
+
+          <p class="hero-desc reveal-up" style="--delay: 0.2s">
+            Hôm nay không chỉ là ngày tôi nhận tấm bằng, mà còn là dấu mốc khép lại một hành trình và mở ra một chương
+            mới.
+          </p>
+
+          <div class="hero-buttons reveal-up" style="--delay: 0.3s">
+            <a href="#journey" class="btn btn--primary" aria-label="Khám phá hành trình của tôi">
+              <span>KHÁM PHÁ HÀNH TRÌNH</span>
+              <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                aria-hidden="true">
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
+            </a>
+            <a href="#memories" class="btn btn--secondary" aria-label="Xem ký ức">
+              <span>XEM KÝ ỨC</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- RIGHT: Image -->
+        <div class="hero-image-wrapper reveal-right" style="--delay: 0.2s">
+          <div class="hero-image-frame">
+            <div class="hero-image-inner" id="heroImageParallax">
+              <!-- Replace with your actual graduation photo -->
+              <img src="assets/images/560_2251172464_NguyenNgocQuang_Gioi.jpg"
+                alt="Nguyễn Ngọc Quang - Tốt Nghiệp 2026" class="hero-img" id="heroImg" loading="eager" />
+              <div class="hero-image-overlay" aria-hidden="true"></div>
+            </div>
+          </div>
+
+          <!-- Class of tag -->
+          <div class="hero-class-tag" aria-hidden="true">
+            <span class="hero-class-tag--text">KHOÁ 2026</span>
+          </div>
+
+          <!-- Decorative circle behind image -->
+          <div class="hero-image-circle" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <!-- Scroll indicator -->
+      <div class="scroll-indicator" aria-hidden="true">
+        <span class="scroll-indicator--text">CUỘN XUỐNG</span>
+        <div class="scroll-indicator--line"></div>
+      </div>
+    </section>
+
+    <!-- ================================
+         SECTION 2: INTRODUCTION
+    ================================ -->
+    <section id="introduction" class="intro-section" aria-label="Giới thiệu hành trình">
+      <div class="section-container">
+        <div class="intro-header">
+          <p class="section-label reveal-up">01 — VỀ HÀNH TRÌNH NÀY</p>
+          <h2 class="section-heading reveal-up" style="--delay: 0.1s">MỘT HÀNH TRÌNH ĐÁNG NHỚ</h2>
+        </div>
+
+        <p class="intro-text reveal-up" style="--delay: 0.15s">
+          4 năm đại học không chỉ là những bài học trên giảng đường. Đó là những lần thất bại, những đêm thức khuya,
+          những người bạn gặp được và những khoảnh khắc khiến tôi trưởng thành hơn.
+        </p>
+
+        <!-- Statistics -->
+        <div class="stats-grid reveal-up" style="--delay: 0.2s">
+          <div class="stat-item">
+            <span class="stat-number" data-count="4" data-suffix="">04</span>
+            <span class="stat-label">Năm học</span>
+          </div>
+          <div class="stat-divider" aria-hidden="true"></div>
+          <div class="stat-item">
+            <span class="stat-number" data-count="2022" data-suffix="">2022</span>
+            <span class="stat-label">Nhập học</span>
+          </div>
+          <div class="stat-divider" aria-hidden="true"></div>
+          <div class="stat-item">
+            <span class="stat-number" data-count="2026" data-suffix="">2026</span>
+            <span class="stat-label">Tốt nghiệp</span>
+          </div>
+          <div class="stat-divider" aria-hidden="true"></div>
+          <div class="stat-item">
+            <span class="stat-number stat-infinity">∞</span>
+            <span class="stat-label">Ký ức</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================
+         SECTION 3: JOURNEY / TIMELINE
+    ================================ -->
+    <section id="journey" class="journey-section" aria-label="Dòng thời gian hành trình">
+      <div class="section-container">
+        <div class="journey-header">
+          <p class="section-label reveal-up">02 — HÀNH TRÌNH CỦA TÔI</p>
+          <h2 class="section-heading reveal-up" style="--delay: 0.1s">BỐN NĂM.<br />VÔ VÀN KÝ ỨC.</h2>
+        </div>
+
+        <!-- Timeline -->
+        <div class="timeline" role="list">
+
+          <div class="timeline-item" role="listitem">
+            <div class="timeline-year reveal-left">2022</div>
+            <div class="timeline-connector" aria-hidden="true">
+              <div class="timeline-dot"></div>
+              <div class="timeline-line"></div>
+            </div>
+            <div class="timeline-content reveal-right">
+              <p class="timeline-tag">KHỞI ĐẦU</p>
+              <h3 class="timeline-title">Bước chân vào giảng đường</h3>
+              <p class="timeline-desc">Bắt đầu hành trình đại học với những bỡ ngỡ đầu tiên, những người bạn mới và
+                những ước mơ chưa được định hình rõ ràng.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item" role="listitem">
+            <div class="timeline-year reveal-left" style="--delay: 0.1s">2023</div>
+            <div class="timeline-connector" aria-hidden="true">
+              <div class="timeline-dot"></div>
+              <div class="timeline-line"></div>
+            </div>
+            <div class="timeline-content reveal-right" style="--delay: 0.1s">
+              <p class="timeline-tag">KHÁM PHÁ</p>
+              <h3 class="timeline-title">Khám phá đam mê</h3>
+              <p class="timeline-desc">Bắt đầu khám phá lĩnh vực công nghệ và lập trình, tìm thấy niềm đam mê với việc
+                xây dựng những sản phẩm số.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item" role="listitem">
+            <div class="timeline-year reveal-left" style="--delay: 0.2s">2024</div>
+            <div class="timeline-connector" aria-hidden="true">
+              <div class="timeline-dot"></div>
+              <div class="timeline-line"></div>
+            </div>
+            <div class="timeline-content reveal-right" style="--delay: 0.2s">
+              <p class="timeline-tag">TRƯỞNG THÀNH</p>
+              <h3 class="timeline-title">Phát triển không ngừng</h3>
+              <p class="timeline-desc">Tham gia các project thực tế, học thêm nhiều công nghệ và bắt đầu định hướng nghề
+                nghiệp rõ ràng hơn.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item" role="listitem">
+            <div class="timeline-year reveal-left" style="--delay: 0.3s">2025</div>
+            <div class="timeline-connector" aria-hidden="true">
+              <div class="timeline-dot"></div>
+              <div class="timeline-line"></div>
+            </div>
+            <div class="timeline-content reveal-right" style="--delay: 0.3s">
+              <p class="timeline-tag">THỬ THÁCH</p>
+              <h3 class="timeline-title">Vượt qua thử thách</h3>
+              <p class="timeline-desc">Đối mặt với nhiều khó khăn, deadline, project và những thất bại — mỗi lần vấp ngã
+                là một bài học quý giá.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item timeline-item--last" role="listitem">
+            <div class="timeline-year reveal-left" style="--delay: 0.4s">2026</div>
+            <div class="timeline-connector" aria-hidden="true">
+              <div class="timeline-dot timeline-dot--gold"></div>
+            </div>
+            <div class="timeline-content reveal-right" style="--delay: 0.4s">
+              <p class="timeline-tag timeline-tag--gold">TỐT NGHIỆP</p>
+              <h3 class="timeline-title">Hoàn thành hành trình</h3>
+              <p class="timeline-desc">Hoàn thành hành trình đại học và sẵn sàng bước vào thế giới nghề nghiệp với đầy
+                đủ kiến thức, kinh nghiệm và nhiệt huyết.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================
+         SECTION 4: MEMORIES / GALLERY
+    ================================ -->
+    <section id="memories" class="memories-section" aria-label="Thư viện ảnh ký ức">
+      <div class="section-container">
+        <div class="memories-header">
+          <p class="section-label reveal-up">03 — KÝ ỨC</p>
+          <h2 class="section-heading reveal-up" style="--delay: 0.1s">NHỮNG KHOẢNH KHẮC<br />TÔI MUỐN GHI NHỚ</h2>
+        </div>
+
+        <!-- Masonry Gallery -->
+        <div class="gallery-grid reveal-up" style="--delay: 0.2s" role="list" aria-label="Lưới ảnh thư viện">
+
+          <div class="gallery-item gallery-item--large" role="listitem">
+            <div class="gallery-item-inner" data-lightbox="0">
+              <img src="assets/images/1787630171926_206639973038009125_1493553460368300353_25887ad139b4d4352dae3eb834a66797.jpg"
+                alt="Hội đồng bảo vệ đồ án tốt nghiệp KTPM3" class="gallery-img gallery-img--center" loading="lazy" />
+              <div class="gallery-overlay" aria-hidden="true">
+                <span class="gallery-caption">Hội Đồng Bảo Vệ Đồ Án Tốt Nghiệp</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="gallery-item gallery-item--tall" role="listitem">
+            <div class="gallery-item-inner" data-lightbox="1">
+              <img src="assets/images/1787630171769_206639973038009125_1493553460368300353_86fb909cf8398d087c596933c0b55944.jpg"
+                alt="Khoảnh khắc cùng bạn bè trên giảng đường" class="gallery-img gallery-img--top-center" loading="lazy" />
+              <div class="gallery-overlay" aria-hidden="true">
+                <span class="gallery-caption">Khoảnh Khắc Cùng Bạn Bè</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="gallery-item gallery-item--small" role="listitem">
+            <div class="gallery-item-inner" data-lightbox="2">
+              <img src="assets/images/1787630210357_206639973038009125_1493553460368300353_e3f0a9e66ceb34e9a78dec1cf7528f90.jpg"
+                alt="Kỷ niệm tinh nghịch cùng hội bạn thân" class="gallery-img gallery-img--top-center" loading="lazy" />
+              <div class="gallery-overlay" aria-hidden="true">
+                <span class="gallery-caption">Những Kỷ Niệm Tinh Nghịch</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="gallery-item gallery-item--wide" role="listitem">
+            <div class="gallery-item-inner" data-lightbox="3">
+              <img src="assets/images/1787630172290_206639973038009125_1493553460368300353_5c5deee8c98677df6411da87695a3838.jpg"
+                alt="Góc học tập và lập trình đồ án tốt nghiệp" class="gallery-img gallery-img--center" loading="lazy" />
+              <div class="gallery-overlay" aria-hidden="true">
+                <span class="gallery-caption">Những Đêm Thức Khuya Làm Đồ Án</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="gallery-item gallery-item--wide" role="listitem">
+            <div class="gallery-item-inner" data-lightbox="4">
+              <img src="assets/images/1787630172064_206639973038009125_1493553460368300353_287a9a01495880323b10e0fb2d3f6259.jpg"
+                alt="Hoạt động phong trào và kỷ niệm dưới mái trường" class="gallery-img gallery-img--center" loading="lazy" />
+              <div class="gallery-overlay" aria-hidden="true">
+                <span class="gallery-caption">Kỷ Niệm Dưới Mái Trường</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="gallery-item gallery-item--small" role="listitem">
+            <div class="gallery-item-inner" data-lightbox="5">
+              <img src="assets/images/1787630172170_206639973038009125_1493553460368300353_b89c4de6404da92ef9dd0736f11f02d0.jpg"
+                alt="Đêm hội thanh xuân rực rỡ cùng tập thể sinh viên" class="gallery-img gallery-img--center" loading="lazy" />
+              <div class="gallery-overlay" aria-hidden="true">
+                <span class="gallery-caption">Thanh Xuân Rực Rỡ</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- LIGHTBOX -->
+      <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Xem ảnh phóng to" hidden>
+        <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
+        <div class="lightbox-content">
+          <button class="lightbox-close" id="lightboxClose" aria-label="Đóng ảnh phóng to">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M18 6L6 18M6 6l12 12" />
+            </svg>
+          </button>
+          <button class="lightbox-prev" id="lightboxPrev" aria-label="Ảnh trước">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M15 18l-6-6 6-6" />
+            </svg>
+          </button>
+          <button class="lightbox-next" id="lightboxNext" aria-label="Ảnh tiếp theo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M9 18l6-6-6-6" />
+            </svg>
+          </button>
+          <div class="lightbox-image-wrapper">
+            <img src="" alt="" class="lightbox-img" id="lightboxImg" />
+          </div>
+          <p class="lightbox-caption" id="lightboxCaption"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================
+         SECTION 4: WISHES & GUESTBOOK (LỜI CHÚC & SỔ LƯU BÚT)
+    ================================ -->
+    <section id="wishes" class="wishes-section" aria-label="Gửi lời chúc tốt nghiệp">
+      <div class="grain-overlay grain-overlay--dark" aria-hidden="true"></div>
+
+      <div class="section-container">
+        <div class="wishes-header">
+          <p class="section-label section-label--light reveal-up">04 — LỜI CHÚC & SỔ LƯU BÚT</p>
+          <h2 class="section-heading section-heading--light reveal-up" style="--delay: 0.1s">GỬI GẮM YÊU THƯƠNG</h2>
+          <p class="wishes-desc reveal-up" style="--delay: 0.15s">
+            Những lời chúc, lời nhắn nhủ hay kỷ niệm cùng Quang trên chặng đường đại học sẽ là món quà tinh thần vô giá cho hành trình mới phía trước.
+          </p>
+        </div>
+
+        <div class="wishes-grid">
+
+          <!-- LEFT: Sổ lưu bút & Lời chúc tiêu biểu -->
+          <div class="wishes-showcase reveal-left" style="--delay: 0.2s">
+            <div class="wishes-showcase-header">
+              <div class="wishes-badge">
+                <i class="fas fa-heart" aria-hidden="true"></i>
+                <span>SỔ LƯU BÚT TỐT NGHIỆP</span>
+              </div>
+              <h3 class="wishes-showcase-title">Những Lời Nhắn Gửi Đáng Quý</h3>
+            </div>
+
+            <!-- Dynamic wish cards container -->
+            <div class="wishes-cards-list" id="wishesCardsList">
+
+              <div class="wish-card wish-card--featured">
+                <div class="wish-card-top">
+                  <div class="wish-author-info">
+                    <div class="wish-avatar">TC</div>
+                    <div>
+                      <h4 class="wish-author-name">Thầy Cô & Bạn Học KTPM</h4>
+                      <span class="wish-author-role">Hội Đồng Kỹ Thuật Phần Mềm 3</span>
+                    </div>
+                  </div>
+                  <span class="wish-quote-icon"><i class="fas fa-quote-right" aria-hidden="true"></i></span>
+                </div>
+                <p class="wish-message">
+                  "Chúc mừng Quang đã hoàn thành xuất sắc đồ án tốt nghiệp! Chúc em luôn giữ vững ngọn lửa đam mê với công nghệ, không ngừng bứt phá và gặt hái được nhiều thành công rực rỡ trên con đường sự nghiệp phía trước."
+                </p>
+                <div class="wish-card-footer">
+                  <span class="wish-date"><i class="far fa-clock" aria-hidden="true"></i> Tốt nghiệp 2026</span>
+                  <span class="wish-heart"><i class="fas fa-graduation-cap" aria-hidden="true"></i> Chúc mừng</span>
+                </div>
+              </div>
+
+              <div class="wish-card">
+                <div class="wish-card-top">
+                  <div class="wish-author-info">
+                    <div class="wish-avatar wish-avatar--gold">BT</div>
+                    <div>
+                      <h4 class="wish-author-name">Hội Bạn Thân Đại Học</h4>
+                      <span class="wish-author-role">TLU K63</span>
+                    </div>
+                  </div>
+                  <span class="wish-quote-icon"><i class="fas fa-quote-right" aria-hidden="true"></i></span>
+                </div>
+                <p class="wish-message">
+                  "4 năm cùng nhau học tập, cùng thức khuya chạy deadline và tạo nên biết bao kỷ niệm đẹp dưới mái trường Thủy Lợi. Chúc bạn tôi bước sang hành trình mới luôn tự tin, bản lĩnh và chạm tới mọi ước mơ!"
+                </p>
+                <div class="wish-card-footer">
+                  <span class="wish-date"><i class="far fa-clock" aria-hidden="true"></i> Kỷ niệm thanh xuân</span>
+                  <span class="wish-heart"><i class="fas fa-heart" aria-hidden="true"></i> Yêu quý</span>
+                </div>
+              </div>
+
+              <div class="wish-card">
+                <div class="wish-card-top">
+                  <div class="wish-author-info">
+                    <div class="wish-avatar">GĐ</div>
+                    <div>
+                      <h4 class="wish-author-name">Gia Đình & Người Thân</h4>
+                      <span class="wish-author-role">Điểm Tựa Yêu Thương</span>
+                    </div>
+                  </div>
+                  <span class="wish-quote-icon"><i class="fas fa-quote-right" aria-hidden="true"></i></span>
+                </div>
+                <p class="wish-message">
+                  "Tự hào về con trai và hành trình 4 năm nỗ lực không ngừng nghỉ. Chúc con luôn mạnh khỏe, vững vàng trên con đường phía trước, mọi ước mơ và dự định đều thành hiện thực!"
+                </p>
+                <div class="wish-card-footer">
+                  <span class="wish-date"><i class="far fa-clock" aria-hidden="true"></i> Điểm tựa vững chắc</span>
+                  <span class="wish-heart"><i class="fas fa-star" aria-hidden="true"></i> Tự hào</span>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- RIGHT: Form Gửi Lời Chúc -->
+          <div class="wishes-form-wrapper reveal-right" style="--delay: 0.2s">
+            <div class="wishes-form-card">
+              <div class="wishes-form-header">
+                <div class="form-deco-icon">
+                  <i class="fas fa-envelope-open-text" aria-hidden="true"></i>
+                </div>
+                <h3 class="wishes-form-title">Gửi Lời Chúc Đến Quang</h3>
+                <p class="wishes-form-sub">
+                  Lời chúc của bạn sẽ được gửi trực tiếp đến email của Quang và xuất hiện trong sổ lưu bút!
+                </p>
+              </div>
+
+              <form id="wishForm" class="wish-form" novalidate>
+                <div class="form-group">
+                  <label for="wishName" class="form-label">Họ và tên của bạn <span class="required">*</span></label>
+                  <div class="form-input-box">
+                    <i class="far fa-user input-icon" aria-hidden="true"></i>
+                    <input type="text" id="wishName" name="name" class="form-input" required placeholder="Nhập họ và tên của bạn..." />
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="wishEmail" class="form-label">Email của bạn <span class="required">*</span></label>
+                  <div class="form-input-box">
+                    <i class="far fa-envelope input-icon" aria-hidden="true"></i>
+                    <input type="email" id="wishEmail" name="email" class="form-input" required placeholder="name@example.com..." />
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="wishRelation" class="form-label">Bạn là... (Tùy chọn)</label>
+                  <div class="form-input-box">
+                    <i class="far fa-smile input-icon" aria-hidden="true"></i>
+                    <input type="text" id="wishRelation" name="relationship" class="form-input" placeholder="Ví dụ: Bạn cùng lớp, Bạn thân, Đồng nghiệp, Thầy/Cô..." />
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="wishMessage" class="form-label">Lời chúc & Nhắn gửi <span class="required">*</span></label>
+                  <div class="form-input-box">
+                    <i class="far fa-comment-dots input-icon input-icon--top" aria-hidden="true"></i>
+                    <textarea id="wishMessage" name="message" class="form-textarea" rows="4" required placeholder="Viết những lời chúc tốt đẹp, lời nhắn nhủ hoặc kỷ niệm cùng Quang..."></textarea>
+                  </div>
+                </div>
+
+                <button type="submit" class="btn btn--gold btn--submit-wish" id="btnSubmitWish">
+                  <span class="btn-text">GỬI LỜI CHÚC NGAY</span>
+                  <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                    <path d="M5 12h14M12 5l7 7-7 7" />
+                  </svg>
+                </button>
+
+                <div class="form-recipient-note">
+                  <i class="fas fa-paper-plane" aria-hidden="true"></i>
+                  <span>Gửi trực tiếp đến: <strong>ngocquangqq25092003@gmail.com</strong></span>
+                </div>
+
+                <!-- Alert Feedback -->
+                <div class="form-status" id="wishFormStatus" role="alert" aria-live="polite" hidden></div>
+              </form>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================
+         SECTION 6: GRATITUDE
+    ================================ -->
+    <section id="gratitude" class="gratitude-section" aria-label="Lòng biết ơn">
+      <div class="section-container">
+        <div class="gratitude-header">
+          <p class="section-label reveal-up">— LÒNG BIẾT ƠN</p>
+          <h2 class="gratitude-heading reveal-up" style="--delay: 0.1s">CẢM ƠN</h2>
+          <p class="gratitude-quote reveal-up" style="--delay: 0.15s">
+            "Không có hành trình nào được hoàn thành một mình."
+          </p>
+        </div>
+
+        <div class="gratitude-cards reveal-up" style="--delay: 0.2s">
+
+          <div class="gratitude-card">
+            <div class="gratitude-icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
+                <path d="M24 4C13 4 4 13 4 24s9 20 20 20 20-9 20-20S35 4 24 4z" stroke-linecap="round" />
+                <path d="M24 22c-3.3 0-6-2.7-6-6s2.7-6 6-6 6 2.7 6 6-2.7 6-6 6z" />
+                <path d="M8 40c0-8 7.2-14 16-14s16 6 16 14" />
+              </svg>
+            </div>
+            <h3 class="gratitude-card-title">GIA ĐÌNH</h3>
+            <div class="gratitude-card-divider" aria-hidden="true"></div>
+            <p class="gratitude-card-text">Cảm ơn gia đình vì luôn là điểm tựa vững chắc nhất trong suốt hành trình 4
+              năm đại học đầy thăng trầm.</p>
+          </div>
+
+          <div class="gratitude-card">
+            <div class="gratitude-icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
+                <path d="M6 36V14a2 2 0 012-2h32a2 2 0 012 2v22" />
+                <path d="M2 36h44" />
+                <path d="M16 36V24h16v12" />
+                <path d="M24 12V8" />
+                <circle cx="24" cy="6" r="2" />
+              </svg>
+            </div>
+            <h3 class="gratitude-card-title">THẦY CÔ</h3>
+            <div class="gratitude-card-divider" aria-hidden="true"></div>
+            <p class="gratitude-card-text">Cảm ơn những người thầy, người cô đã truyền đạt kiến thức và niềm tin, là ánh
+              sáng dẫn đường trên con đường học vấn.</p>
+          </div>
+
+          <div class="gratitude-card">
+            <div class="gratitude-icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
+                <path d="M32 20c0-4.4-3.6-8-8-8s-8 3.6-8 8 3.6 8 8 8 8-3.6 8-8z" />
+                <path d="M44 36c0-6.6-5.4-12-12-12H16C9.4 24 4 29.4 4 36" />
+                <path d="M38 12c2.2 0 4 1.8 4 4s-1.8 4-4 4" />
+                <path d="M10 12c-2.2 0-4 1.8-4 4s1.8 4 4 4" />
+              </svg>
+            </div>
+            <h3 class="gratitude-card-title">BẠN BÈ</h3>
+            <div class="gratitude-card-divider" aria-hidden="true"></div>
+            <p class="gratitude-card-text">Cảm ơn những người bạn đã cùng tôi đi qua những năm tháng đáng nhớ — những
+              người làm cho hành trình trở nên ý nghĩa hơn.</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================
+         SECTION 7: GRADUATION MOMENT (Cinematic)
+    ================================ -->
+    <section id="graduation-moment" class="graduation-moment-section" aria-label="Khoảnh khắc tốt nghiệp">
+      <div class="graduation-bg-wrapper">
+        <!-- Replace with your actual graduation photo -->
+        <img src="https://images.unsplash.com/photo-1627556704302-624286467c65?w=1920&q=80"
+          alt="Graduation celebration background" class="graduation-bg-img" id="graduationBgImg" loading="lazy"
+          aria-hidden="true" />
+        <div class="graduation-overlay" aria-hidden="true"></div>
+      </div>
+
+      <div class="graduation-moment-content">
+        <p class="graduation-label reveal-up">KHOÁ 2026</p>
+        <h2 class="graduation-moment-heading reveal-up" style="--delay: 0.2s">TÔI ĐÃ LÀM ĐƯỢC.</h2>
+        <p class="graduation-moment-sub reveal-up" style="--delay: 0.4s">Và đây mới chỉ là sự khởi đầu.</p>
+      </div>
+    </section>
+
+    <!-- ================================
+         SECTION 8: FUTURE
+    ================================ -->
+    <section id="future" class="future-section" aria-label="Tương lai phía trước">
+      <div class="section-container">
+        <div class="future-header">
+          <p class="section-label reveal-up">05 — PHÍA TRƯỚC</p>
+          <h2 class="section-heading reveal-up" style="--delay: 0.1s">CHƯƠNG TIẾP THEO</h2>
+          <p class="future-desc reveal-up" style="--delay: 0.15s">
+            Ngày hôm nay là điểm kết thúc của một hành trình, nhưng cũng là điểm bắt đầu cho rất nhiều điều phía trước.
+          </p>
+        </div>
+
+        <div class="future-cards reveal-up" style="--delay: 0.2s">
+
+          <div class="future-card">
+            <div class="future-card-number" aria-hidden="true">01</div>
+            <div class="future-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+                <path d="M4 8h24M4 16h16M4 24h20" />
+                <circle cx="26" cy="24" r="4" />
+                <path d="M26 22v4M24 24h4" />
+              </svg>
+            </div>
+            <h3 class="future-card-title">HỌC HỎI</h3>
+            <p class="future-card-desc">Tiếp tục học hỏi và cập nhật những công nghệ mới nhất trong lĩnh vực phần mềm và
+              kỹ thuật số.</p>
+          </div>
+
+          <div class="future-card future-card--accent">
+            <div class="future-card-number" aria-hidden="true">02</div>
+            <div class="future-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+                <rect x="4" y="4" width="10" height="10" rx="1" />
+                <rect x="18" y="4" width="10" height="10" rx="1" />
+                <rect x="4" y="18" width="10" height="10" rx="1" />
+                <path d="M18 23h10M23 18v10" />
+              </svg>
+            </div>
+            <h3 class="future-card-title">XÂY DỰNG</h3>
+            <p class="future-card-desc">Xây dựng những sản phẩm có giá trị, giải quyết vấn đề thực tế và tạo ra tác động
+              tích cực.</p>
+          </div>
+
+          <div class="future-card">
+            <div class="future-card-number" aria-hidden="true">03</div>
+            <div class="future-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+                <path d="M16 4v24M8 12l8-8 8 8M8 20l8 8 8-8" stroke-linecap="round" />
+              </svg>
+            </div>
+            <h3 class="future-card-title">PHÁT TRIỂN</h3>
+            <p class="future-card-desc">Phát triển bản thân và sự nghiệp, trở thành phiên bản tốt nhất của chính mình
+              mỗi ngày.</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================
+         SECTION 9: PERSONAL QUOTE
+    ================================ -->
+    <section id="quote" class="quote-section" aria-label="Châm ngôn cá nhân">
+      <div class="quote-container reveal-up">
+        <div class="quote-mark" aria-hidden="true">"</div>
+        <blockquote class="quote-text">
+          Tương lai thuộc về những người tin vào<br />vẻ đẹp của những ước mơ của họ.
+        </blockquote>
+        <cite class="quote-author">— Tốt Nghiệp Của Tôi, 2026</cite>
+        <div class="quote-deco-line" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- ================================
+         SECTION 10: CONTACT / FINAL CTA
+    ================================ -->
+    <section id="contact" class="contact-section" aria-label="Liên hệ và kết nối">
+      <div class="grain-overlay grain-overlay--dark" aria-hidden="true"></div>
+
+      <div class="section-container">
+        <div class="contact-content reveal-up">
+          <p class="section-label section-label--light">— KẾT NỐI VỚI TÔI</p>
+          <h2 class="contact-heading">
+            CẢM ƠN BẠN ĐÃ ĐỒNG HÀNH<br />CÙNG HÀNH TRÌNH CỦA TÔI.
+          </h2>
+          <p class="contact-sub">Chúc mừng những khởi đầu mới.</p>
+
+          <a href="mailto:ngocquangqq25092003@gmail.com" class="btn btn--gold" aria-label="Kết nối qua email">
+            <span>KẾT NỐI NGAY</span>
+            <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+              aria-hidden="true">
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg>
+          </a>
+        </div>
+
+        <!-- Social Links -->
+        <div class="social-links reveal-up" style="--delay: 0.2s">
+          <a href="https://github.com/[GITHUB]" class="social-link" target="_blank" rel="noopener noreferrer"
+            aria-label="Trang GitHub của tôi">
+            <i class="fab fa-github" aria-hidden="true"></i>
+            <span>GitHub</span>
+          </a>
+          <a href="https://linkedin.com/in/[LINKEDIN]" class="social-link" target="_blank" rel="noopener noreferrer"
+            aria-label="Trang LinkedIn của tôi">
+            <i class="fab fa-linkedin-in" aria-hidden="true"></i>
+            <span>LinkedIn</span>
+          </a>
+          <a href="mailto:ngocquangqq25092003@gmail.com" class="social-link" aria-label="Gửi email cho tôi">
+            <i class="far fa-envelope" aria-hidden="true"></i>
+            <span>Email</span>
+          </a>
+          <a href="https://facebook.com/[FACEBOOK]" class="social-link" target="_blank" rel="noopener noreferrer"
+            aria-label="Trang Facebook của tôi">
+            <i class="fab fa-facebook-f" aria-hidden="true"></i>
+            <span>Facebook</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================================
+       FOOTER
+  ================================ -->
+  <footer class="footer" role="contentinfo">
+    <div class="footer-container">
+      <p class="footer-left">© 2026 NGUYỄN NGỌC QUANG</p>
+      <p class="footer-center">KHOÁ 2026</p>
+      <p class="footer-right">Làm bằng đam mê &amp; code.</p>
+    </div>
+  </footer>
+
+  <!-- ================================
+       BACK TO TOP BUTTON
+  ================================ -->
+  <button class="back-to-top" id="backToTop" aria-label="Về đầu trang" hidden>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+      <path d="M12 19V5M5 12l7-7 7 7" />
+    </svg>
+  </button>
+
+  <!-- Main JavaScript -->
+  <script src="js/script.js"></script>
+</body>
+
+</html>
