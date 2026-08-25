@@ -1024,7 +1024,7 @@ const clamp = (val, min, max) => Math.min(Math.max(val, min), max);
 
 /* ============================================================
    15. BACKGROUND MUSIC CONTROLLER
-   Autoplay handler with user interaction fallback & toggle widget
+   Autoplay handler with instant user gesture unlock & toggle widget
    ============================================================ */
 (function initBackgroundMusic() {
   const audio   = document.getElementById('bgMusic');
@@ -1035,7 +1035,7 @@ const clamp = (val, min, max) => Math.min(Math.max(val, min), max);
   if (!audio || !btn || !widget) return;
 
   // Set pleasant background volume
-  audio.volume = 0.45;
+  audio.volume = 0.5;
 
   let isManuallyPaused = false;
 
@@ -1051,7 +1051,10 @@ const clamp = (val, min, max) => Math.min(Math.max(val, min), max);
     }
   }
 
-  function playMusic() {
+  // Ensure default UI is in PLAYING mode
+  updateUI(true);
+
+  function startAudio() {
     if (isManuallyPaused) return;
     const playPromise = audio.play();
     if (playPromise !== undefined) {
@@ -1060,12 +1063,15 @@ const clamp = (val, min, max) => Math.min(Math.max(val, min), max);
           updateUI(true);
         })
         .catch(() => {
-          updateUI(false);
+          // Keep UI in active state while waiting for user gesture
+          if (!isManuallyPaused) {
+            updateUI(true);
+          }
         });
     }
   }
 
-  function pauseMusic() {
+  function pauseAudio() {
     audio.pause();
     updateUI(false);
   }
@@ -1075,41 +1081,41 @@ const clamp = (val, min, max) => Math.min(Math.max(val, min), max);
     e.stopPropagation();
     if (audio.paused) {
       isManuallyPaused = false;
-      playMusic();
+      audio.play().then(() => updateUI(true)).catch(() => {});
     } else {
       isManuallyPaused = true;
-      pauseMusic();
+      pauseAudio();
     }
   });
 
-  // Attempt autoplay immediately
-  const initialPlayPromise = audio.play();
-  if (initialPlayPromise !== undefined) {
-    initialPlayPromise
-      .then(() => {
-        updateUI(true);
-      })
-      .catch(() => {
-        // Autoplay policy blocked audio -> trigger on first user interaction
-        updateUI(false);
-        const unlockEvents = ['click', 'touchstart', 'scroll', 'keydown'];
-        
-        function onFirstInteraction() {
-          if (!isManuallyPaused) {
-            audio.play().then(() => updateUI(true)).catch(() => {});
-          }
-          unlockEvents.forEach(evt => window.removeEventListener(evt, onFirstInteraction));
-        }
+  // Attempt initial play on page load
+  startAudio();
 
-        unlockEvents.forEach(evt => {
-          window.addEventListener(evt, onFirstInteraction, { once: true, passive: true });
-        });
-      });
+  // Unlock audio immediately on first interaction (scroll, touch, click, pointer)
+  const unlockEvents = ['pointerdown', 'touchstart', 'click', 'scroll', 'keydown', 'wheel'];
+  
+  function unlockHandler() {
+    if (!isManuallyPaused && audio.paused) {
+      startAudio();
+    }
+    unlockEvents.forEach(evt => {
+      window.removeEventListener(evt, unlockHandler, { capture: true });
+      document.removeEventListener(evt, unlockHandler, { capture: true });
+    });
   }
+
+  unlockEvents.forEach(evt => {
+    window.addEventListener(evt, unlockHandler, { capture: true, passive: true });
+    document.addEventListener(evt, unlockHandler, { capture: true, passive: true });
+  });
 
   // Handle audio state events
   audio.addEventListener('play', () => updateUI(true));
-  audio.addEventListener('pause', () => updateUI(false));
+  audio.addEventListener('pause', () => {
+    if (isManuallyPaused) {
+      updateUI(false);
+    }
+  });
 })();
 
 
