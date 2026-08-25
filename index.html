@@ -840,6 +840,32 @@
     </svg>
   </button>
 
+  <!-- ================================
+       BACKGROUND MUSIC PLAYER
+  ================================ -->
+  <audio id="bgMusic" loop preload="auto">
+    <source src="assets/music/di-giua-troi-ruc-ro.mp3" type="audio/mpeg" />
+    <source src="assets/music/Đi Giữa Trời Rực Rỡ (From _Đi Giữa Trời Rực Rỡ_).mp3" type="audio/mpeg" />
+  </audio>
+
+  <div class="music-player-widget" id="musicPlayerWidget" role="region" aria-label="Bộ phát nhạc nền">
+    <button class="music-toggle-btn" id="musicToggleBtn" aria-label="Bật/Tắt nhạc nền" title="Đi Giữa Trời Rực Rỡ">
+      <div class="music-disc-wrapper" id="musicDisc">
+        <i class="fas fa-compact-disc music-icon-disc" aria-hidden="true"></i>
+      </div>
+      <div class="sound-waves" id="soundWaves" aria-hidden="true">
+        <span class="sound-wave-bar"></span>
+        <span class="sound-wave-bar"></span>
+        <span class="sound-wave-bar"></span>
+        <span class="sound-wave-bar"></span>
+      </div>
+    </button>
+    <div class="music-info-tooltip" id="musicTooltip">
+      <span class="music-title">🎵 Đi Giữa Trời Rực Rỡ</span>
+      <span class="music-status" id="musicStatus">Đang phát</span>
+    </div>
+  </div>
+
   <!-- Main JavaScript -->
   <script src="js/script.js"></script>
 </body>

@@ -1023,6 +1023,97 @@ const clamp = (val, min, max) => Math.min(Math.max(val, min), max);
 
 
 /* ============================================================
+   15. BACKGROUND MUSIC CONTROLLER
+   Autoplay handler with user interaction fallback & toggle widget
+   ============================================================ */
+(function initBackgroundMusic() {
+  const audio   = document.getElementById('bgMusic');
+  const widget  = document.getElementById('musicPlayerWidget');
+  const btn     = document.getElementById('musicToggleBtn');
+  const status  = document.getElementById('musicStatus');
+
+  if (!audio || !btn || !widget) return;
+
+  // Set pleasant background volume
+  audio.volume = 0.45;
+
+  let isManuallyPaused = false;
+
+  function updateUI(isPlaying) {
+    if (isPlaying) {
+      widget.classList.add('is-playing');
+      if (status) status.textContent = 'Đang phát';
+      btn.setAttribute('aria-label', 'Tạm dừng nhạc');
+    } else {
+      widget.classList.remove('is-playing');
+      if (status) status.textContent = 'Tạm dừng';
+      btn.setAttribute('aria-label', 'Phát nhạc nền');
+    }
+  }
+
+  function playMusic() {
+    if (isManuallyPaused) return;
+    const playPromise = audio.play();
+    if (playPromise !== undefined) {
+      playPromise
+        .then(() => {
+          updateUI(true);
+        })
+        .catch(() => {
+          updateUI(false);
+        });
+    }
+  }
+
+  function pauseMusic() {
+    audio.pause();
+    updateUI(false);
+  }
+
+  // Toggle button click
+  btn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (audio.paused) {
+      isManuallyPaused = false;
+      playMusic();
+    } else {
+      isManuallyPaused = true;
+      pauseMusic();
+    }
+  });
+
+  // Attempt autoplay immediately
+  const initialPlayPromise = audio.play();
+  if (initialPlayPromise !== undefined) {
+    initialPlayPromise
+      .then(() => {
+        updateUI(true);
+      })
+      .catch(() => {
+        // Autoplay policy blocked audio -> trigger on first user interaction
+        updateUI(false);
+        const unlockEvents = ['click', 'touchstart', 'scroll', 'keydown'];
+        
+        function onFirstInteraction() {
+          if (!isManuallyPaused) {
+            audio.play().then(() => updateUI(true)).catch(() => {});
+          }
+          unlockEvents.forEach(evt => window.removeEventListener(evt, onFirstInteraction));
+        }
+
+        unlockEvents.forEach(evt => {
+          window.addEventListener(evt, onFirstInteraction, { once: true, passive: true });
+        });
+      });
+  }
+
+  // Handle audio state events
+  audio.addEventListener('play', () => updateUI(true));
+  audio.addEventListener('pause', () => updateUI(false));
+})();
+
+
+/* ============================================================
    INIT: Log when page is fully interactive
    ============================================================ */
 window.addEventListener('load', () => {
