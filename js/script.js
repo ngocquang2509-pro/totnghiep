@@ -845,7 +845,8 @@ const clamp = (val, min, max) => Math.min(Math.max(val, min), max);
   if (!form || !submitBtn) return;
 
   const RECIPIENT_EMAIL = 'ngocquangqq25092003@gmail.com';
-  const FORMSUBMIT_URL  = `https://formsubmit.co/ajax/${RECIPIENT_EMAIL}`;
+  const FORMSUBMIT_TOKEN = '49647f5cbce7832f355bc32880e286b7';
+  const FORMSUBMIT_URL  = `https://formsubmit.co/ajax/${FORMSUBMIT_TOKEN}`;
 
   // Interactive radio toggle highlight
   radioLabels.forEach((label) => {
