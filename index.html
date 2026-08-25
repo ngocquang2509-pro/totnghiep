@@ -502,13 +502,63 @@
                 <div class="form-deco-icon">
                   <i class="fas fa-envelope-open-text" aria-hidden="true"></i>
                 </div>
-                <h3 class="wishes-form-title">Gửi Lời Chúc Đến Quang</h3>
+                <h3 class="wishes-form-title">Gửi Lời Chúc &amp; Xác Nhận Tham Dự</h3>
                 <p class="wishes-form-sub">
-                  Lời chúc của bạn sẽ được gửi trực tiếp đến email của Quang và xuất hiện trong sổ lưu bút!
+                  Hãy gửi lời chúc và xác nhận sự có mặt của bạn tại Lễ Tốt Nghiệp cùng Quang nhé!
                 </p>
               </div>
 
+              <!-- THÔNG TIN SỰ KIỆN TỐT NGHIỆP -->
+              <div class="event-details-card">
+                <div class="event-detail-item">
+                  <div class="event-detail-icon">
+                    <i class="far fa-calendar-check" aria-hidden="true"></i>
+                  </div>
+                  <div class="event-detail-text">
+                    <span class="event-detail-label">Thời gian tổ chức</span>
+                    <strong class="event-detail-val">25/09/2026</strong>
+                  </div>
+                </div>
+                <div class="event-detail-item">
+                  <div class="event-detail-icon">
+                    <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+                  </div>
+                  <div class="event-detail-text">
+                    <span class="event-detail-label">Địa điểm diễn ra</span>
+                    <strong class="event-detail-val">Đại học Thủy Lợi — 175 Tây Sơn, Đống Đa, Hà Nội</strong>
+                  </div>
+                </div>
+              </div>
+
               <form id="wishForm" class="wish-form" novalidate>
+                <!-- OPTION THAM GIA HOẶC KHÔNG THAM GIA -->
+                <div class="form-group">
+                  <label class="form-label">Xác nhận tham dự <span class="required">*</span></label>
+                  <div class="attendance-options" role="radiogroup" aria-label="Xác nhận tham dự lễ tốt nghiệp">
+                    <label class="attendance-option active" id="optionAttendYes">
+                      <input type="radio" name="attendance" value="Có tham gia" checked />
+                      <div class="attendance-box">
+                        <span class="attendance-radio-check"><i class="fas fa-check"></i></span>
+                        <div class="attendance-info">
+                          <strong class="attendance-title">Tham gia cùng Quang 🎉</strong>
+                          <span class="attendance-desc">Sẽ có mặt chung vui & chụp ảnh kỷ niệm</span>
+                        </div>
+                      </div>
+                    </label>
+
+                    <label class="attendance-option" id="optionAttendNo">
+                      <input type="radio" name="attendance" value="Không tham gia" />
+                      <div class="attendance-box">
+                        <span class="attendance-radio-check"><i class="fas fa-check"></i></span>
+                        <div class="attendance-info">
+                          <strong class="attendance-title">Không tham gia được 💌</strong>
+                          <span class="attendance-desc">Gửi lời chúc mừng từ phương xa</span>
+                        </div>
+                      </div>
+                    </label>
+                  </div>
+                </div>
+
                 <div class="form-group">
                   <label for="wishName" class="form-label">Họ và tên của bạn <span class="required">*</span></label>
                   <div class="form-input-box">
@@ -542,7 +592,7 @@
                 </div>
 
                 <button type="submit" class="btn btn--gold btn--submit-wish" id="btnSubmitWish">
-                  <span class="btn-text">GỬI LỜI CHÚC NGAY</span>
+                  <span class="btn-text">GỬI LỜI CHÚC &amp; XÁC NHẬN</span>
                   <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
                     <path d="M5 12h14M12 5l7 7-7 7" />
                   </svg>

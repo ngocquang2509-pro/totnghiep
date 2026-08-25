@@ -833,18 +833,32 @@ const clamp = (val, min, max) => Math.min(Math.max(val, min), max);
 
 /* ============================================================
    14. WISHES & GUESTBOOK FORM HANDLER
-   Sends wishes to ngocquangqq25092003@gmail.com via FormSubmit AJAX
+   Sends wishes & RSVP to ngocquangqq25092003@gmail.com via FormSubmit AJAX
    ============================================================ */
 (function initWishForm() {
-  const form       = document.getElementById('wishForm');
-  const statusBox  = document.getElementById('wishFormStatus');
-  const submitBtn  = document.getElementById('btnSubmitWish');
-  const cardsList  = document.getElementById('wishesCardsList');
+  const form        = document.getElementById('wishForm');
+  const statusBox   = document.getElementById('wishFormStatus');
+  const submitBtn   = document.getElementById('btnSubmitWish');
+  const cardsList   = document.getElementById('wishesCardsList');
+  const radioLabels = document.querySelectorAll('.attendance-option');
 
   if (!form || !submitBtn) return;
 
   const RECIPIENT_EMAIL = 'ngocquangqq25092003@gmail.com';
   const FORMSUBMIT_URL  = `https://formsubmit.co/ajax/${RECIPIENT_EMAIL}`;
+
+  // Interactive radio toggle highlight
+  radioLabels.forEach((label) => {
+    const radio = label.querySelector('input[type="radio"]');
+    if (!radio) return;
+
+    radio.addEventListener('change', () => {
+      radioLabels.forEach(l => l.classList.remove('active'));
+      if (radio.checked) {
+        label.classList.add('active');
+      }
+    });
+  });
 
   function showStatus(message, isSuccess) {
     if (!statusBox) return;
@@ -871,13 +885,18 @@ const clamp = (val, min, max) => Math.min(Math.max(val, min), max);
       .replace(/'/g, '&#039;');
   }
 
-  function addNewWishCard(name, relationship, message) {
+  function addNewWishCard(name, relationship, message, attendance) {
     if (!cardsList) return;
 
-    const initials  = getInitials(name);
-    const roleText  = relationship ? escapeHTML(relationship) : 'Người thân yêu';
-    const cleanName = escapeHTML(name);
-    const cleanMsg  = escapeHTML(message);
+    const initials    = getInitials(name);
+    const roleText    = relationship ? escapeHTML(relationship) : 'Người thân yêu';
+    const cleanName   = escapeHTML(name);
+    const cleanMsg    = escapeHTML(message);
+    const isAttending = attendance !== 'Không tham gia';
+
+    const attendanceBadgeHTML = isAttending
+      ? `<span class="wish-attendance-tag wish-attendance-tag--yes"><i class="fas fa-check-circle"></i> Sẽ tham dự</span>`
+      : `<span class="wish-attendance-tag wish-attendance-tag--no"><i class="far fa-heart"></i> Lời chúc từ xa</span>`;
 
     const newCard = document.createElement('div');
     newCard.className = 'wish-card wish-card--new';
@@ -888,6 +907,7 @@ const clamp = (val, min, max) => Math.min(Math.max(val, min), max);
           <div>
             <h4 class="wish-author-name">${cleanName}</h4>
             <span class="wish-author-role">${roleText}</span>
+            <div>${attendanceBadgeHTML}</div>
           </div>
         </div>
         <span class="wish-quote-icon"><i class="fas fa-quote-right" aria-hidden="true"></i></span>
@@ -910,11 +930,13 @@ const clamp = (val, min, max) => Math.min(Math.max(val, min), max);
     const emailInput   = document.getElementById('wishEmail');
     const relationInput= document.getElementById('wishRelation');
     const messageInput = document.getElementById('wishMessage');
+    const attendRadio  = document.querySelector('input[name="attendance"]:checked');
 
     const name         = nameInput ? nameInput.value.trim() : '';
     const email        = emailInput ? emailInput.value.trim() : '';
     const relationship = relationInput ? relationInput.value.trim() : '';
     const message      = messageInput ? messageInput.value.trim() : '';
+    const attendance   = attendRadio ? attendRadio.value : 'Có tham gia';
 
     if (!name || !email || !message) {
       showStatus('⚠️ Vui lòng điền đầy đủ họ tên, email và lời chúc của bạn.', false);
@@ -932,7 +954,7 @@ const clamp = (val, min, max) => Math.min(Math.max(val, min), max);
     const originalBtnHTML = submitBtn.innerHTML;
     submitBtn.disabled = true;
     submitBtn.innerHTML = `
-      <span class="btn-text"><i class="fas fa-spinner fa-spin" style="margin-right: 8px;"></i> ĐANG GỬI LỜI CHÚC...</span>
+      <span class="btn-text"><i class="fas fa-spinner fa-spin" style="margin-right: 8px;"></i> ĐANG GỬI XÁC NHẬN...</span>
     `;
 
     try {
@@ -940,8 +962,9 @@ const clamp = (val, min, max) => Math.min(Math.max(val, min), max);
         "Họ và tên người gửi": name,
         "Email liên hệ": email,
         "Mối quan hệ / Danh xưng": relationship || "Bạn bè / Người quen",
+        "Xác nhận tham dự Lễ Tốt Nghiệp (25/09/2026 - ĐH Thủy Lợi)": attendance,
         "Lời chúc tốt nghiệp gửi đến Quang": message,
-        "_subject": `🎓 [Tốt Nghiệp 2026] Lời chúc mới từ ${name}`,
+        "_subject": `🎓 [Tốt Nghiệp 2026] ${name} - ${attendance}`,
         "_template": "box",
         "_captcha": "false"
       };
@@ -956,25 +979,40 @@ const clamp = (val, min, max) => Math.min(Math.max(val, min), max);
       });
 
       if (response.ok) {
-        showStatus('🎉 <strong>Cảm ơn bạn rất nhiều!</strong> Lời chúc ý nghĩa của bạn đã được gửi thành công đến email của Quang (<strong>' + RECIPIENT_EMAIL + '</strong>) và được lưu vào sổ lưu bút.', true);
-        addNewWishCard(name, relationship, message);
+        showStatus('🎉 <strong>Cảm ơn bạn rất nhiều!</strong> Lời chúc và xác nhận tham dự (' + attendance + ') của bạn đã được gửi thành công đến email của Quang (<strong>' + RECIPIENT_EMAIL + '</strong>) và được lưu vào sổ lưu bút.', true);
+        addNewWishCard(name, relationship, message, attendance);
         form.reset();
+        // Reset active radio back to Yes
+        radioLabels.forEach(l => l.classList.remove('active'));
+        const firstOption = document.getElementById('optionAttendYes');
+        if (firstOption) {
+          firstOption.classList.add('active');
+          const firstRadio = firstOption.querySelector('input[type="radio"]');
+          if (firstRadio) firstRadio.checked = true;
+        }
       } else {
         throw new Error('FormSubmit response not ok');
       }
     } catch (err) {
       console.warn('Direct send notice / mailto fallback:', err);
-      const mailtoSubject = encodeURIComponent(`[Tốt Nghiệp 2026] Lời chúc từ ${name}`);
-      const mailtoBody = encodeURIComponent(`Chào Quang,\n\n${message}\n\nTừ: ${name} (${relationship || 'Bạn bè'})\nEmail: ${email}`);
+      const mailtoSubject = encodeURIComponent(`[Tốt Nghiệp 2026] ${name} - ${attendance}`);
+      const mailtoBody = encodeURIComponent(`Chào Quang,\n\nLời chúc: ${message}\n\nXác nhận tham dự: ${attendance}\nThời gian: 25/09/2026\nĐịa điểm: Đại học Thủy Lợi - 175 Tây Sơn, Đống Đa, Hà Nội\n\nTừ: ${name} (${relationship || 'Bạn bè'})\nEmail: ${email}`);
       const mailtoLink = `mailto:${RECIPIENT_EMAIL}?subject=${mailtoSubject}&body=${mailtoBody}`;
 
       showStatus(`
-        🎉 <strong>Đã ghi nhận lời chúc của bạn vào sổ lưu bút!</strong><br>
+        🎉 <strong>Đã ghi nhận lời chúc &amp; xác nhận (${attendance}) của bạn vào sổ lưu bút!</strong><br>
         Để gửi trực tiếp qua ứng dụng email của bạn đến Quang, bạn có thể <a href="${mailtoLink}" style="color: var(--color-gold); text-decoration: underline; font-weight: 600;">bấm vào đây để mở Email</a>.
       `, true);
 
-      addNewWishCard(name, relationship, message);
+      addNewWishCard(name, relationship, message, attendance);
       form.reset();
+      radioLabels.forEach(l => l.classList.remove('active'));
+      const firstOption = document.getElementById('optionAttendYes');
+      if (firstOption) {
+        firstOption.classList.add('active');
+        const firstRadio = firstOption.querySelector('input[type="radio"]');
+        if (firstRadio) firstRadio.checked = true;
+      }
     } finally {
       submitBtn.disabled = false;
       submitBtn.innerHTML = originalBtnHTML;
